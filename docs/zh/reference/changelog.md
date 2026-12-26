@@ -2,6 +2,16 @@
 
 本文档记录 MinerU 项目的版本更新历史、主要能力演进和重要兼容性变动。
 
+## 4.5.6
+
+图片、表格、图表和代码现在可以连同题注、脚注一起定位。只需要主体时，文档库截图和结构化导出仍保留原来的裁切范围。
+
+- **原文定位。** 在 WebUI 中选中整组内容可以看到说明文字覆盖的范围。多张子图共用一段图注时，仍可单独点击各张子图或图注。页眉恢复了显示 GitHub 星标数的 Shields.io 缓存徽章，离线时保留项目链接。
+- **坐标协议。** Middle JSON 升至 2.1，包括算法在内的视觉块用一级 `bbox` 表示主体及同页已绑定且有坐标的说明。PDF 和 OFD 必须提供主体框。自行裁图请读取 `block.body.bbox`。Content List V1/V2、Structured Content 和 Doclib 截图继续使用主体框。[坐标示例](output_files.md#定位整组内容或单独裁图)
+- **升级。** 请配套升级 SDK、服务端和 WebUI。本版要求 `docvortex>=0.10.0,<0.11`。Doclib 可直接读取支持的历史缓存。独立保存的旧 Middle JSON 可用原始 Model JSON 2.0 和素材重新生成，或重新解析源文档。[迁移说明](migration_4.md)
+
+[完整变更](https://github.com/opendatalab/MinerU/compare/mineru-4.5.5-released...mineru-4.5.6-released)
+
 ## 4.5.5
 
 - **Apple 芯片 Mac。** 修复了使用 MPS 和 `safetensors 0.8.x` 时，首次加载版面模型可能卡住的问题。使用 Python 3.11 至 3.13 的用户现在也能在并行加载前完成预热，避免文档入库或解析服务启动时失去响应。[#5941](https://github.com/opendatalab/MinerU/issues/5941)

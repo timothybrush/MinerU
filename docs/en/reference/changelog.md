@@ -2,6 +2,16 @@
 
 This document records the release history of MinerU, including major capability changes, compatibility updates, and notable fixes.
 
+## 4.5.6
+
+Locate a figure, table, chart or code block together with its captions and footnotes. Doclib screenshots and structured exports keep the original body bounds.
+
+- **Source navigation.** Selecting a group in the WebUI highlights its full extent. Individual panels and captions remain clickable even when several panels share a caption. The header again shows the cached GitHub star count from Shields.io and keeps a project link when offline.
+- **Coordinates.** Middle JSON 2.1 uses the top-level `bbox` for the body and its attached captions and footnotes with coordinates on the same page. This also applies to algorithms. PDF and OFD require a body box. Use `block.body.bbox` for crops. Content List V1/V2, Structured Content and Doclib screenshots retain body coordinates. [Coordinate example](output_files.md#locate-a-group-or-crop-just-the-body)
+- **Upgrade.** Upgrade the SDK, server and WebUI together. This version requires `docvortex>=0.10.0,<0.11`. Doclib reads supported older caches. Regenerate standalone legacy Middle JSON from Model JSON 2.0 and its assets, or parse the source again. [Migration guide](migration_4.md)
+
+[Full changes](https://github.com/opendatalab/MinerU/compare/mineru-4.5.5-released...mineru-4.5.6-released)
+
 ## 4.5.5
 
 - **Macs with Apple silicon.** Fixed a deadlock during the first load of the layout model with MPS and `safetensors 0.8.x`. MinerU now warms up the first weight read on Python 3.11 through 3.13 as well as 3.14, preventing document ingestion or parse server startup from hanging. [#5941](https://github.com/opendatalab/MinerU/issues/5941)
